@@ -1,22 +1,25 @@
 {
     "name": "ffmpeg-ffv1",
-    "version": "1.0.2",
-    "description": "FFV1 lossless video decoder",
+    "version": "1.0.13",
+    "description": "FFV1 lossless video decoder (FFmpeg)",
     "filters": [
-        "ffdec"
+        "ffv1dec"
     ],
-    "help": "This is a reduced version of ffmpeg carrying the FFV1 decoder only. FFV1 is a lossless intra-frame video codec used for archiving; its reference implementation is ffmpeg itself.",
+    "help": "This filter decodes FFV1, the lossless video codec of film and sound archives, with a reduced FFmpeg build carrying this decoder only: grey, YUV of every subsampling and RGB, 8 to 16 bits. The pictures leave in YUV 4:2:0, 8 bits.",
     "support": [
         "video"
     ],
-    "sources": "https://bevara.ddns.net/sources/ffmpeg-ffv1.accessor",
+    "sources": "https://github.com/Bevara/ffmpeg-ffv1",
     "filter_source": {
-        "ffdec": "ff_dec-ffv1.c"
+        "ffv1dec": "dec_ffv1.c"
     },
     "Format": [
         "FFV1"
     ],
     "using": [
+        "mm_solver_minimal_1.0.1",
+        "mm_solver_minimal_1.0.8",
+        "mm_solver_minimal_1.0.9",
         "mm_solver_1.0.1",
         "mm_solver_1.0.2",
         "mm_solver_1.0.3",
@@ -27,27 +30,9 @@
         "mm_solver_1.0.8",
         "mm_solver_1.0.9",
         "mm_solver_1.0.17",
-        "mm_solver_1.0.18"
+        "mm_solver_1.0.18",
+        "mm_solver_1.0.19"
     ],
-    "runtime": {
-        "ffdec": {
-            "outputs": [
-                {
-                    "property": "GF_PROP_PID_PIXFMT",
-                    "format": [
-                        "GF_PIXEL_RGB",
-                        "GF_PIXEL_YUV",
-                        "GF_PIXEL_RGBA",
-                        "GF_PIXEL_YUV_10",
-                        "GF_PIXEL_YUV422",
-                        "GF_PIXEL_YUV422_10",
-                        "GF_PIXEL_YUV444",
-                        "GF_PIXEL_YUV444_10"
-                    ]
-                }
-            ]
-        }
-    },
     "patents": {
         "status": "royalty-free",
         "note": "FFV1 (RFC 9043)",

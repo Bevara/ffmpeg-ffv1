@@ -1,5 +1,36 @@
 # ffmpeg-ffv1
-This filter decodes FFV1, the lossless intra-frame video codec, using a reduced version of ffmpeg carrying that decoder only.
+This filter decodes FFV1, the lossless video codec of film and sound archives, with a reduced FFmpeg build carrying this decoder only: grey, YUV of every subsampling and RGB, 8 to 16 bits. The pictures leave in YUV 4:2:0, 8 bits.
+
+## In a page
+
+FFV1 (RFC 9043) is mostly found in Matroska, with FLAC or raw sound beside it, and in AVI:
+
+```html
+<video is="universal-video_1" src="master.mkv" using="mm_solver_1.0.18"
+       with="webmdmx_1;ffmpeg-ffv1_1;mp4mx_1;libx264_1" controls></video>
+```
+
+`avidmx_1` takes the place of `webmdmx_1` for AVI.
+
+## What it gives
+
+The pictures leave on 8 bits in 4:2:0, the only format that the video encoders take. Deeper
+samples are rounded and colours averaged, within a field when the picture is interlaced;
+red, green and blue become Y'CbCr of BT.709; grey is brought to the range of video;
+transparency is left out.
+
+## Checks
+
+21 formats of pixels, 8, 10, 12 and 16 bits, in AVI and in Matroska, against ffmpeg with the
+same reduction: the same bytes for YUV 4:2:0, 4:2:2 and 4:4:0 and for grey on 8 bits, at most
+1 of difference (2 for RGB) where a deeper sample is rounded. 4:4:4 differs in its colours by
+the filter that averages them, and 4:1:1 and 4:1:0 by the way they are spread.
+
+## The library
+
+`lib/` holds libavcodec and libavutil of FFmpeg, configured with
+`--disable-everything --enable-decoder=ffv1`, without libswscale. `build_thirdparties.sh`, in
+the third-party libraries of the player, gives the whole command.
 
 ## Requirements
 
